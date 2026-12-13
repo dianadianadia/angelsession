@@ -1,0 +1,1868 @@
+/* =========================================
+   ПОДКЛЮЧЕНИЕ ШРИФТОВ
+========================================= */
+
+@font-face {
+    font-family: Display;
+    font-weight: 400;
+    font-style: normal;
+    src: url("fonts/Playfair-Regular.ttf");
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Display;
+    font-weight: 400;
+    font-style: italic;
+    src: url("fonts/Playfair-Italic.ttf");
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Text;
+    font-weight: 400;
+    font-style: normal;
+    src: url("fonts/Manrope-Regular.ttf");
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Text;
+    font-weight: 700;
+    font-style: normal;
+    src: url("fonts/Manrope-Bold.ttf");
+    font-display: swap;
+}
+
+
+/* =========================================
+   ОБЩИЕ НАСТРОЙКИ
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+
+    --o: #831632;
+    --r: #9e2343;
+    --s: Display, Georgia, serif;
+    --l: 1px solid #ddc9cb;
+
+    font: 16px/1.64 Text, Arial, sans-serif;
+
+    background: #fbf6f3;
+    color: #2a1820;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.025;
+    z-index: 5;
+
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='1' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+section {
+    position: relative;
+    overflow: hidden;
+    overflow-anchor: none;
+    scroll-margin-top: 200px;
+}
+
+section[hidden] {
+    display: none;
+}
+
+header,
+main,
+footer {
+    width: min(1160px, 86%);
+    margin: auto;
+    position: relative;
+}
+
+main {
+    z-index: 1;
+}
+
+header,
+footer,
+nav,
+.line,
+.brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin: 0;
+}
+
+h1,
+h2,
+h3,
+.number {
+    font-family: var(--s);
+    font-weight: 400;
+    line-height: 1.06;
+}
+
+h1 {
+    font-size: clamp(50px, 5.1vw, 78px);
+    letter-spacing: -0.045em;
+    margin: 18px 0 26px;
+    line-height: 1.12;
+}
+
+h2 {
+    font-size: 44px;
+    letter-spacing: -0.024em;
+}
+
+h3 {
+    font-size: 30px;
+    line-height: 1.23;
+}
+
+em,
+.number {
+    color: var(--o);
+}
+
+h1 em {
+    color: #ffc2ba;
+}
+
+small,
+.label {
+    font: 700 11px/1.5 Text, Arial, sans-serif;
+    letter-spacing: 2.35px;
+    text-transform: uppercase;
+    color: var(--r);
+}
+
+svg {
+    color: var(--o);
+}
+
+
+/* =========================================
+   ШАПКА САЙТА
+========================================= */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    height: 90px;
+
+    color: #fff4ef;
+    background: #210810;
+
+    border-bottom: 1px solid #ffffff30;
+
+    box-shadow: 0 0 0 100vmax #210810;
+    clip-path: inset(0 -100vmax);
+}
+
+
+/* ЛОГОТИП */
+
+.brand {
+    font: 700 13px Text, Arial, sans-serif;
+    letter-spacing: 2.6px;
+    gap: 12px;
+    white-space: nowrap;
+}
+
+.mon {
+    font: 38px Display, Georgia, serif;
+    letter-spacing: -8px;
+    margin-right: 9px;
+    color: #f9c2b2;
+}
+
+.mon i {
+    font-size: 29px;
+    position: relative;
+    top: 5px;
+}
+
+
+/* НАВИГАЦИЯ */
+
+nav {
+    gap: 32px;
+    height: 100%;
+    font-size: 15px;
+}
+
+nav a {
+    display: grid;
+    align-items: center;
+    height: 100%;
+
+    position: relative;
+
+    color: #e2c9cc;
+    transition: 0.3s;
+}
+
+nav a.on,
+nav a:hover {
+    color: white;
+}
+
+nav a::after {
+    content: "";
+
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 2px;
+
+    background: #ff9f9e;
+    box-shadow: 0 -3px 13px #fd456c;
+
+    transform: scaleX(0);
+    transition: 0.3s;
+}
+
+nav a.on::after,
+nav a:hover::after {
+    transform: scaleX(1);
+}
+
+.counter {
+    display: none;
+}
+
+
+/* КНОПКА НАПИСАТЬ */
+
+.contact {
+    border: 1px solid #d390986e;
+    padding: 9px 22px;
+    font-size: 14px;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.contact:hover {
+    border-color: #ffb8ae;
+    background: #59172d;
+}
+
+.contact::after {
+    content: "→";
+    font: 18px Arial;
+    display: inline-block;
+    transform: rotate(-40deg);
+    margin-left: 10px;
+}
+
+
+/* =========================================
+   ГЛАВНЫЕ БАННЕРЫ
+========================================= */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+
+    padding: 72px 0 85px;
+    margin-bottom: 54px;
+
+    color: #fff8f1;
+}
+
+.hero::before,
+.hero::after {
+    content: "";
+
+    position: absolute;
+    inset: 0 -60vw;
+
+    z-index: -2;
+
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse 37vw 115% at 62% 45%,
+            #ae193e 0%,
+            #75102d 45%,
+            transparent 97%
+        ),
+        linear-gradient(
+            105deg,
+            #18050b 29%,
+            #43091c 52%,
+            #24040f 74%
+        );
+}
+
+.hero::after {
+    inset: 0 -12vw;
+
+    background: radial-gradient(
+        450px circle at calc(var(--x, 70%) + 12vw) var(--y, 40%),
+        #ff52772d,
+        transparent
+    );
+
+    z-index: -1;
+}
+
+.hero p {
+    color: #efdde0;
+    font: 18px/1.62 Text, Arial, sans-serif;
+    max-width: 550px;
+}
+
+.hero .short {
+    max-width: 60%;
+}
+
+.hero aside {
+    position: absolute;
+
+    right: 0;
+    top: 50%;
+
+    transform: translateY(-54%);
+
+    font: italic 145px Display, Georgia, serif;
+    color: #ffddd62e;
+
+    letter-spacing: -0.05em;
+    z-index: -1;
+
+    pointer-events: none;
+}
+
+#page-portfolio aside {
+    font: 155px serif;
+}
+
+
+/* ДЕКОРАТИВНЫЕ ВОЛНЫ */
+
+.wave {
+    position: absolute;
+
+    left: 50%;
+    top: 0;
+
+    transform: translateX(-50%);
+
+    width: 100vw;
+    height: 100%;
+
+    pointer-events: none;
+
+    color: #ffa59c;
+
+    z-index: -1;
+
+    mask-image: linear-gradient(
+        95deg,
+        #0006,
+        transparent 30%,
+        #000 68%
+    );
+
+    animation: ripple 11s ease-in-out infinite alternate;
+}
+
+@keyframes ripple {
+    to {
+        transform: translateX(-49%) scale(1.05, 0.91);
+        opacity: 0.7;
+    }
+}
+
+
+/* ПОДПИСИ */
+
+.label,
+.stripe small {
+    color: #ffc3ba;
+}
+
+.label::before {
+    content: "✦";
+
+    font-size: 16px;
+    vertical-align: middle;
+
+    margin-right: 12px;
+}
+
+.label::after {
+    content: "";
+
+    display: inline-block;
+
+    margin: 0 12px;
+
+    width: 62px;
+    height: 1px;
+
+    background: #e9998b90;
+    vertical-align: middle;
+}
+
+
+/* =========================================
+   ГЛАВНАЯ СТРАНИЦА
+========================================= */
+
+.intro {
+    display: grid;
+
+    grid-template-columns: 1.38fr 1fr;
+    align-items: center;
+
+    padding: 64px 0 76px;
+    margin-bottom: 14px;
+
+    gap: 55px;
+}
+
+.intro h1 {
+    font-size: clamp(55px, 6.1vw, 89px);
+    margin: 22px 0 30px;
+}
+
+.intro em {
+    font-style: italic;
+}
+
+.intro p {
+    max-width: 519px;
+}
+
+.info {
+    font: 14px Text, Arial, sans-serif;
+    color: #efbabb;
+
+    margin: 19px 0 30px;
+}
+
+
+/* =========================================
+   ФОТОГРАФИЯ
+========================================= */
+
+.frame {
+    width: min(88%, 390px);
+
+    position: relative;
+
+    margin: auto;
+
+    isolation: isolate;
+}
+
+.frame::before {
+    content: "";
+
+    position: absolute;
+    inset: -14px -15px 15px 16px;
+
+    border: 1px solid #ffb9a77d;
+
+    z-index: -1;
+}
+
+.portrait {
+    position: relative;
+
+    width: 100%;
+    max-width: none;
+
+    aspect-ratio: 280 / 305;
+
+    margin: auto;
+
+    border-radius: 2px;
+
+    overflow: hidden;
+
+    box-shadow: 0 30px 65px #13000866;
+
+    background-image: url("images/portfolio.jpg");
+    background-size: 379% auto;
+    background-position: 79.55% 9.16%;
+    background-repeat: no-repeat;
+
+    filter: saturate(0.86) contrast(1.04);
+
+    transition: filter 0.6s;
+}
+
+.portrait.custom {
+    background-size: cover;
+    background-position: center 35%;
+}
+
+.portrait:hover {
+    filter: saturate(1) contrast(1.04);
+}
+
+.portrait::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            0deg,
+            #22031180,
+            transparent 30%
+        ),
+        linear-gradient(
+            115deg,
+            transparent 33%,
+            #fff2 50%,
+            transparent 67%
+        );
+
+    background-size: 100% 100%, 350% 100%;
+    background-position: 0 0, 100% 0;
+
+    transition: background-position 1.2s;
+}
+
+.portrait:hover::after {
+    background-position: 0 0, 0 0;
+}
+
+.caption {
+    position: absolute;
+
+    bottom: 16px;
+    left: 24px;
+
+    font: 700 11px Text, Arial, sans-serif;
+
+    letter-spacing: 3px;
+    color: white;
+}
+
+.caption b {
+    color: #ffa697;
+}
+
+
+/* =========================================
+   КНОПКИ
+========================================= */
+
+button,
+.btn {
+    border: none;
+
+    background: #fcf8f0;
+    color: #343326;
+
+    padding: 14px 23px;
+
+    font: 700 14px Text, Arial, sans-serif;
+
+    letter-spacing: 0.2px;
+
+    cursor: pointer;
+
+    border-radius: 40px;
+
+    transition: 0.3s;
+}
+
+.btn,
+button.on,
+button:hover {
+    background: var(--o);
+    color: white;
+}
+
+.btn {
+    display: inline-block;
+    text-align: center;
+}
+
+.intro .btn {
+    background: linear-gradient(
+        112deg,
+        #b01e45,
+        #8e1134
+    );
+
+    border: 1px solid #ff849675;
+
+    color: white;
+
+    box-shadow: 0 7px 32px #fd1a5440;
+}
+
+.btn:hover,
+button:hover {
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 25px #d320534d;
+
+    background: #aa1942;
+    color: white;
+}
+
+
+/* =========================================
+   SWOT-АНАЛИЗ
+========================================= */
+
+#analysis {
+    scroll-margin-top: 120px;
+}
+
+.line {
+    padding: 32px 0;
+    border-top: var(--l);
+}
+
+#analysis .line {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 18px;
+
+    border: none;
+}
+
+#analysis a.btn {
+    display: inline-block;
+
+    background: linear-gradient(
+        112deg,
+        #a71b40,
+        #71132d
+    );
+
+    color: white;
+
+    text-align: center;
+
+    max-width: 100%;
+    white-space: normal;
+}
+
+.grid {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 1px;
+
+    background: #dbc1c6;
+    border: 1px solid #dbc1c6;
+}
+
+.block {
+    position: relative;
+
+    padding: 27px 35px 32px;
+
+    background:
+        radial-gradient(
+            320px circle at var(--x, -400px) var(--y, 0px),
+            #f8d8e0,
+            transparent
+        ),
+        #fffbf8;
+}
+
+.block:nth-child(2),
+.block:nth-child(3) {
+    background-color: #f4e7e7;
+}
+
+.block h3 {
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+
+    font-size: 28px;
+}
+
+.letter {
+    font: italic 54px Display, Georgia, serif;
+    color: var(--r);
+}
+
+ul {
+    margin: 12px 0 0;
+    padding-left: 18px;
+}
+
+li {
+    padding: 3px 0;
+}
+
+li::marker {
+    color: var(--o);
+}
+
+
+/* =========================================
+   ВЫВОДЫ И ТЕКСТОВЫЕ БЛОКИ
+========================================= */
+
+.note {
+    display: grid;
+
+    grid-template-columns: 1fr 3fr;
+
+    gap: 30px;
+
+    padding: 32px 0;
+
+    margin: 30px 0 14px;
+
+    border-top: var(--l);
+}
+
+.note p {
+    margin-bottom: 12px;
+}
+
+.links {
+    display: flex;
+
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.ref {
+    font-size: 15px;
+
+    color: var(--r);
+
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+
+/* =========================================
+   SMART-ЦЕЛИ
+========================================= */
+
+.smart-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    gap: 16px;
+
+    margin-top: 22px;
+
+    position: relative;
+    z-index: 2;
+}
+
+#page-smart .hero a.btn {
+    background: #fff5ef;
+    color: #71132d;
+}
+
+#page-smart .hero a.btn:hover {
+    background: #ffffff;
+    box-shadow: 0 8px 25px #ffb5c240;
+}
+
+.pair {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 52px;
+}
+
+.pair h3 {
+    margin: 10px 0 22px;
+
+    font-size: 32px;
+}
+
+.tr {
+    display: grid;
+
+    grid-template-columns: 24% 1fr;
+
+    border-top: var(--l);
+
+    padding: 15px 0;
+
+    gap: 12px;
+}
+
+.tr span:first-child {
+    font-weight: bold;
+    color: var(--o);
+}
+
+.pair .tr {
+    grid-template-columns: 27% 1fr;
+    font-size: 15px;
+}
+
+
+/* =========================================
+   ФИНАНСОВЫЕ БЛОКИ
+========================================= */
+
+.stripe {
+    padding: 32px 38px;
+
+    margin: 28px 0;
+
+    display: flex;
+
+    gap: 30px;
+
+    align-items: center;
+    justify-content: space-between;
+}
+
+.stripe,
+.sample {
+    background:
+        radial-gradient(
+            460px circle at var(--x, 80%) var(--y, 20%),
+            #ba1a4366,
+            transparent
+        ),
+        linear-gradient(
+            115deg,
+            #290811,
+            #73102d
+        );
+
+    color: #fff6f3;
+}
+
+.stripe span {
+    display: block;
+
+    font: 34px Display, Georgia, serif;
+
+    margin-bottom: 7px;
+}
+
+.stripe div {
+    font-size: 14px;
+}
+
+
+/* =========================================
+   РАСКРЫВАЮЩИЕСЯ БЛОКИ
+========================================= */
+
+details {
+    border-top: var(--l);
+    padding: 16px 0;
+}
+
+summary {
+    cursor: pointer;
+
+    color: var(--o);
+    font-weight: bold;
+}
+
+details p {
+    padding-top: 12px;
+}
+
+
+/* =========================================
+   ПОРТФОЛИО
+========================================= */
+
+.skills {
+    color: var(--o);
+
+    font-weight: 700;
+
+    margin-bottom: 26px;
+}
+
+.case {
+    display: grid;
+
+    grid-template-columns: 70px 38% 1fr;
+
+    gap: 24px;
+
+    padding: 40px 0;
+
+    border-top: var(--l);
+}
+
+.number {
+    font-size: 56px;
+}
+
+.case .number {
+    font-style: italic;
+}
+
+.case p {
+    margin: 0 0 10px;
+}
+
+.case b {
+    color: var(--r);
+}
+
+.case h3 {
+    margin: 10px 0;
+}
+
+
+/* =========================================
+   ИНТЕРАКТИВНАЯ КАРТОЧКА
+========================================= */
+
+.sample {
+    display: grid;
+
+    grid-template-columns: 40% 1fr;
+
+    gap: 24px;
+
+    align-items: center;
+
+    padding: 48px;
+}
+
+.sample small,
+.korean {
+    color: #ffc1b6;
+}
+
+.korean {
+    font-size: 50px;
+
+    letter-spacing: 0.02em;
+
+    margin: 14px 0;
+}
+
+.choice {
+    display: flex;
+
+    gap: 8px;
+    flex-wrap: wrap;
+
+    margin-bottom: 20px;
+}
+
+.sample button.on {
+    background: #b31d45;
+    color: white;
+}
+
+.sample p {
+    margin: 8px 0;
+}
+
+
+/* =========================================
+   ДОРОЖНАЯ КАРТА
+========================================= */
+
+#page-roadmap .hero a.btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 14px;
+
+    margin-top: 22px;
+
+    max-width: 100%;
+}
+
+#page-roadmap .hero a.btn svg {
+    color: inherit;
+    flex-shrink: 0;
+}
+
+.reserve {
+    max-width: 76ch;
+    margin: 24px 0;
+}
+
+
+/* КВАРТАЛЫ */
+
+.quarters {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    margin: 18px 0 35px;
+}
+
+.quarters div {
+    border-top: 2px solid #9e234388;
+
+    position: relative;
+
+    padding: 24px 25px 0 0;
+}
+
+.quarters div::before {
+    content: "";
+
+    background: var(--o);
+
+    border-radius: 100%;
+
+    width: 12px;
+    height: 12px;
+
+    position: absolute;
+
+    top: -7px;
+    left: 0;
+}
+
+.quarters h3 {
+    margin-bottom: 10px;
+
+    font-size: 32px;
+
+    color: var(--o);
+}
+
+
+/* =========================================
+   ТАБЛИЦА НА 12 МЕСЯЦЕВ
+========================================= */
+
+.months .tr {
+    display: grid;
+
+    grid-template-columns:
+        100px
+        1.2fr
+        0.86fr
+        1.46fr
+        94px;
+
+    gap: 16px;
+
+    line-height: 1.45;
+
+    padding: 12px 14px;
+
+    align-items: center;
+
+    font-size: 15px;
+
+    border-top: 1px solid #ddc9cb;
+
+    transition: background 0.3s ease;
+}
+
+.months .tbl {
+    display: grid;
+    grid-auto-rows: 1fr;
+}
+
+
+/* ШАПКА ТАБЛИЦЫ */
+
+.months .top {
+    background: #71132d;
+    color: #fff8f1;
+
+    font-weight: 700;
+
+    border-radius: 8px 8px 0 0;
+
+    border-top: none;
+
+    padding: 16px 14px;
+}
+
+.months .top span:first-child {
+    color: #fff8f1;
+}
+
+
+/* НАЗВАНИЯ МЕСЯЦЕВ */
+
+.months .tbl .tr span:first-child {
+    color: #851735;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+
+/* БЮДЖЕТ */
+
+.months .tr span:last-child {
+    text-align: right;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.months .tbl span:last-child::after {
+    content: " ₸";
+}
+
+
+/* ЧЕРЕДОВАНИЕ СТРОК */
+
+.months .tbl .tr:nth-child(even) {
+    background: #f6edec;
+}
+
+
+/* ПОДСВЕТКА СТРОК */
+
+.months .tbl .tr:hover {
+    background: #efd9df;
+}
+
+
+/* =========================================
+   МОДУЛИ ОПР
+========================================= */
+
+.modules .tr {
+    grid-template-columns: 31% 8% 1fr;
+
+    transition: background 0.3s ease;
+}
+
+.modules .tr:hover {
+    background: #f5e7e7;
+}
+
+.modules span:nth-child(2) {
+    color: var(--r);
+}
+
+
+/* =========================================
+   ИСТОЧНИКИ И АВТОРСКИЕ ПРАВА
+========================================= */
+
+.credits {
+    margin: 3rem 0 0;
+
+    padding: clamp(18px, 3vw, 42px);
+
+    background: #f5e9e5;
+    color: #32151d;
+
+    border-top: 3px solid #861936;
+}
+
+.credits h3 {
+    margin-bottom: 1em;
+
+    color: #51162a;
+}
+
+.credits summary {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    color: #791830;
+
+    list-style: none;
+}
+
+.credits summary::-webkit-details-marker {
+    display: none;
+}
+
+.credits summary::after {
+    content: "+";
+
+    font-size: 1.5rem;
+}
+
+.credits details[open] summary::after {
+    content: "−";
+}
+
+.credits p {
+    max-width: 78ch;
+
+    line-height: 1.65;
+
+    color: #391f25;
+}
+
+.credits a {
+    color: #821833;
+
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+
+/* КАРТОЧКИ ИСТОЧНИКОВ */
+
+.sources {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 275px), 1fr));
+
+    gap: 10px;
+
+    margin: 14px 0;
+}
+
+.sources a {
+    display: grid;
+
+    align-content: start;
+
+    gap: 6px;
+
+    background: #fffaf7;
+
+    padding: 16px;
+
+    text-decoration: none;
+
+    border-left: 2px solid #a64053;
+
+    transition: 0.2s;
+}
+
+.sources span {
+    color: #563b40;
+    font-size: 0.93rem;
+}
+
+.sources a:hover,
+.sources a:focus-visible {
+    box-shadow: 0 5px 18px #71052520;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   КОНТАКТЫ НА ВСЕХ СТРАНИЦАХ
+========================================= */
+
+.ending {
+    position: relative;
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 16px;
+
+    padding: 23px 0;
+
+    margin: 0;
+
+    border-top: var(--l);
+}
+
+.ending h3 {
+    padding: 0;
+
+    font-size: 24px;
+}
+
+.ending a {
+    color: var(--r);
+}
+
+.contact-links {
+    display: flex;
+
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 10px 28px;
+
+    overflow-wrap: anywhere;
+}
+
+.contact-links a {
+    font-size: 16px;
+    font-weight: 700;
+
+    white-space: normal;
+}
+
+.contact-links a:hover,
+.contact-links a:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+
+/* =========================================
+   ПОДВАЛ САЙТА
+========================================= */
+
+footer {
+    padding: 25px 0 35px;
+
+    border-top: var(--l);
+
+    font-size: 16px;
+}
+
+
+/* =========================================
+   АНИМАЦИЯ ПОЯВЛЕНИЯ
+========================================= */
+
+section:not([hidden]) .hero > div {
+    animation: arrive 0.7s both;
+}
+
+section:not([hidden]) .hero > .frame {
+    animation-delay: 0.13s;
+}
+
+@keyframes arrive {
+
+    from {
+        transform: translateY(14px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+}
+
+
+/* =========================================
+   АДАПТИВНОСТЬ ДО 1100 PX
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .contact {
+        display: none;
+    }
+
+    .hero aside {
+        font-size: 105px;
+    }
+
+    .pair .tr {
+        grid-template-columns: 30% 1fr;
+    }
+
+    .stripe span {
+        font-size: 25px;
+    }
+
+    .pair h3 {
+        font-size: 26px;
+    }
+
+    .hero .short {
+        max-width: 72%;
+    }
+
+    nav {
+        gap: 18px;
+    }
+
+}
+
+
+/* =========================================
+   АДАПТИВНОСТЬ ДО 1030 PX
+========================================= */
+
+@media (max-width: 1030px) {
+
+    .intro {
+        gap: 22px;
+    }
+
+    .intro p {
+        font-size: 16px;
+    }
+
+    .pair {
+        gap: 20px;
+    }
+
+    .tr {
+        overflow-wrap: anywhere;
+    }
+
+}
+
+
+/* =========================================
+   АДАПТИВНОСТЬ ТАБЛИЦЫ
+========================================= */
+
+@media (max-width: 960px) {
+
+    .months .tbl {
+        display: block;
+    }
+
+    .months .tr {
+        grid-template-columns: minmax(0, 1fr) auto;
+
+        gap: 6px 12px;
+
+        padding: 16px;
+    }
+
+    .months .top {
+        display: none;
+    }
+
+    .months .tr span:first-child {
+        font-size: 18px;
+    }
+
+    .months .tr span:nth-child(n + 2):nth-child(-n + 4) {
+        grid-column: 1 / -1;
+    }
+
+    .months .tr span:last-child {
+        grid-column: 2;
+        grid-row: 1;
+
+        text-align: right;
+    }
+
+    .months .tr span:nth-child(2)::before {
+        content: "Ресурс · ";
+    }
+
+    .months .tr span:nth-child(3)::before {
+        content: "Навык · ";
+    }
+
+    .months .tr span:nth-child(4)::before {
+        content: "Результат · ";
+    }
+
+    .months .tr span::before {
+        color: #851735;
+        font-weight: 700;
+    }
+
+}
+
+
+/* =========================================
+   МОБИЛЬНАЯ ВЕРСИЯ
+========================================= */
+
+@media (max-width: 800px) {
+
+    header {
+        height: auto;
+
+        display: block;
+
+        padding-top: 15px;
+    }
+
+    .brand {
+        justify-content: center;
+
+        font-size: 12px;
+    }
+
+    .mon {
+        font-size: 28px;
+    }
+
+    .mon i {
+        font-size: 23px;
+    }
+
+    nav {
+        display: flex;
+
+        justify-content: center;
+
+        font-size: clamp(10px, 2.8vw, 15px);
+
+        gap: 3vw;
+
+        height: 54px;
+
+        white-space: nowrap;
+    }
+
+    .hero {
+        padding: 39px 0 48px;
+
+        margin-bottom: 32px;
+    }
+
+    .hero::before {
+        background:
+            radial-gradient(
+                ellipse at 90% 75%,
+                #9e1339,
+                transparent 65%
+            ),
+            linear-gradient(
+                130deg,
+                #210810,
+                #570b21
+            );
+
+        inset: 0 -15vw;
+    }
+
+    .hero aside {
+        display: none;
+    }
+
+    .intro {
+        grid-template-columns: minmax(0, 1fr);
+
+        padding-right: 0;
+
+        margin-bottom: 0;
+    }
+
+    .pair,
+    .grid,
+    .sample,
+    .note,
+    .case {
+        grid-template-columns: 1fr;
+    }
+
+    .frame {
+        width: min(79%, 315px);
+
+        margin: 24px auto 0;
+    }
+
+    .portrait {
+        width: 100%;
+        margin: 0;
+    }
+
+    h1 {
+        font-size: clamp(41px, 10.4vw, 62px);
+    }
+
+    .intro h1 {
+        font-size: clamp(37px, 10.5vw, 56px);
+    }
+
+    .hero p,
+    .intro p,
+    body {
+        font-size: 16px;
+    }
+
+    .hero .short {
+        max-width: 100%;
+    }
+
+    .label,
+    small {
+        font-size: 10px;
+
+        letter-spacing: 1.5px;
+    }
+
+    .label::after {
+        display: none;
+    }
+
+    .info {
+        font-size: 13px;
+    }
+
+    .hero .wave {
+        mask-image: none;
+        opacity: 0.37;
+    }
+
+    .block {
+        padding: 18px;
+    }
+
+    .block h3,
+    h3 {
+        font-size: 24px;
+    }
+
+    .letter {
+        font-size: 41px;
+    }
+
+    h2 {
+        font-size: 33px;
+    }
+
+    .note,
+    .case {
+        gap: 10px;
+    }
+
+    .note {
+        padding: 22px 0;
+    }
+
+    .line {
+        padding: 25px 0;
+    }
+
+    .line small {
+        display: none;
+    }
+
+    .number {
+        font-size: 32px;
+    }
+
+    .stripe {
+        display: grid;
+
+        grid-template-columns: 1fr 1fr;
+
+        padding: 20px;
+
+        gap: 18px;
+    }
+
+    .stripe span {
+        font-size: 21px;
+    }
+
+    .stripe div {
+        font-size: 13px;
+    }
+
+    .quarters {
+        grid-template-columns: 1fr 1fr;
+
+        gap: 24px 0;
+    }
+
+    .quarters h3 {
+        font-size: 23px;
+    }
+
+    .sample {
+        padding: 24px;
+    }
+
+    .btn,
+    button {
+        font-size: 13px;
+
+        padding: 12px 16px;
+    }
+
+    .choice button {
+        padding: 11px;
+    }
+
+    .korean {
+        font-size: 36px;
+    }
+
+    .case {
+        padding: 24px 0;
+    }
+
+    .tr {
+        font-size: 15px;
+    }
+
+    .pair .tr {
+        grid-template-columns: 30% 1fr;
+    }
+
+    .modules .tr {
+        grid-template-columns: 1fr auto;
+    }
+
+    .modules span:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .ending {
+        display: block;
+    }
+
+    .ending h3 {
+        margin-bottom: 10px;
+    }
+
+    .contact-links {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 12px;
+    }
+
+    footer {
+        font-size: 13px;
+
+        gap: 10px;
+    }
+
+}
+
+
+/* =========================================
+   МАЛЕНЬКИЕ ЭКРАНЫ
+========================================= */
+
+@media (max-width: 480px) {
+
+    header,
+    main,
+    footer {
+        width: 90%;
+    }
+
+    nav {
+        gap: 2.5vw;
+    }
+
+    .pair > div,
+    .grid > div,
+    .sample > div,
+    .note > div,
+    .case > div {
+        min-width: 0;
+    }
+
+    .stripe {
+        gap: 12px;
+
+        padding: 18px;
+    }
+
+    .stripe span {
+        font-size: 20px;
+    }
+
+    .quarters div {
+        padding-right: 10px;
+    }
+
+    .credits {
+        padding: 18px;
+    }
+
+    .credits summary {
+        font-size: 15px;
+    }
+
+    .sources a {
+        overflow-wrap: anywhere;
+    }
+
+    .contact-links a {
+        font-size: 15px;
+    }
+
+    #analysis a.btn {
+        width: 100%;
+    }
+
+    .choice {
+        gap: 7px;
+    }
+
+    .choice button {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .note details .tr {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+
+}
+
+
+/* =========================================
+   ОТКЛЮЧЕНИЕ АНИМАЦИЙ ПРИ НЕОБХОДИМОСТИ
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
